@@ -157,6 +157,9 @@ class UploadExcelView(APIView):
         response = HttpResponse(
             content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
         )
+
+        response["Access-Control-Allow-Origin"] = "*"
+        response["Access-Control-Allow-Headers"] = "Content-Disposition"
         response['Content-Disposition'] = 'attachment; filename=resultado.xlsx'
         output_workbook.save(response)
         return response 

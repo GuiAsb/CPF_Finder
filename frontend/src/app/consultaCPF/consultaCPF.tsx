@@ -252,6 +252,7 @@ const ConsultaCPF = () => {
                             </Typography>
                         </Box>
                         
+                        
                         <form onSubmit={handleSubmit}>
                             <Box 
                                 sx={{
