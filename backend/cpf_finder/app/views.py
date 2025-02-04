@@ -49,8 +49,15 @@ class UploadExcelView(APIView):
             carga_horaria = row[8]
             turma = row[9]
             data_matricula = row[10]  # Assumindo que a data de matrícula está na coluna K (índice 10)
+
+            # Significa que a linha está em branco
+            if not transferegov:
+                continue
             
             if cpf and data_matricula:
+                print("CPF: " + cpf)
+                print("Data Matrícula: " + str(data_matricula))
+
                 # Remover pontos e traço do CPF
                 cpf = cpf.replace('.', '').replace('-', '')
                 
@@ -105,22 +112,49 @@ class UploadExcelView(APIView):
                     
                     cadastro_unico = result[0]
             
-            # Adicionar o resultado da consulta à lista de dados
-            data.append({
-                'transferegov': transferegov,
-                'nome': nome,
-                'cpf': f'{cpf[:3]}.{cpf[3:6]}.{cpf[6:9]}-{cpf[9:]}',
-                'nome_mae': nome_mae,
-                'dt_nasc': dt_nasc,
-                'municipio': municipio,
-                'uf': uf,
-                'nome_curso': nome_curso,
-                'carga_horario': carga_horaria,
-                'turma': turma,
-                'data_matricula': f'{dia_formatado}/{mes_formatado}/{ano}',
-                'cadastro_unico': cadastro_unico
-            })
-        
+                # Adicionar o resultado da consulta à lista de dados
+                data.append({
+                    'transferegov': transferegov,
+                    'nome': nome,
+                    'cpf': f'{cpf[:3]}.{cpf[3:6]}.{cpf[6:9]}-{cpf[9:]}',
+                    'nome_mae': nome_mae,
+                    'dt_nasc': dt_nasc,
+                    'municipio': municipio,
+                    'uf': uf,
+                    'nome_curso': nome_curso,
+                    'carga_horario': carga_horaria,
+                    'turma': turma,
+                    'data_matricula': f'{dia_formatado}/{mes_formatado}/{ano}',
+                    'cadastro_unico': cadastro_unico
+                })
+            else:
+                try:
+                    cpf = f'{cpf[:3]}.{cpf[3:6]}.{cpf[6:9]}-{cpf[9:]}'
+                except (TypeError, ValueError) as e:
+                    if not isinstance(cpf, str):
+                        cpf = "Não Informado"
+
+                try:
+                    dt_matricula = f'{dia_formatado}/{mes_formatado}/{ano}'
+                except (TypeError, ValueError) as e:
+                    if not dt_matricula:
+                        dt_matricula = "Não Informado"
+
+                data.append({
+                    'transferegov': transferegov,
+                    'nome': nome,
+                    'cpf': cpf,
+                    'nome_mae': nome_mae,
+                    'dt_nasc': dt_nasc,
+                    'municipio': municipio,
+                    'uf': uf,
+                    'nome_curso': nome_curso,
+                    'carga_horario': carga_horaria,
+                    'turma': turma,
+                    'data_matricula': dt_matricula,
+                    'cadastro_unico': 'N/A'
+                })
+
         # Fechar a conexão com o Teradata
         conn.close()
         
