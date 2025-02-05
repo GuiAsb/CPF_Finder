@@ -1,0 +1,23 @@
+# Usando uma imagem oficial do Node.js como base
+FROM node:16
+
+# Definindo o diretório de trabalho no container
+WORKDIR /app
+
+# Copiando os arquivos de dependências para o container
+COPY frontend/package.json frontend/package-lock.json ./
+
+# Instalando as dependências do Node.js
+RUN npm install
+
+# Copiando todo o código do frontend para o container
+COPY frontend/ .
+
+# Construindo o projeto Next.js (se for produção)
+RUN npm run build
+
+# Expondo a porta que o Next.js vai rodar
+EXPOSE 3000
+
+# Comando para rodar o Next.js em modo de produção
+CMD ["npm", "start"]

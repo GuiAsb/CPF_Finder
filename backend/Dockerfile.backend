@@ -1,0 +1,27 @@
+# Usando uma imagem oficial do Python como base
+FROM python:3.9-slim
+
+# Definindo o diretório de trabalho no container
+WORKDIR /app
+
+# Instalando as dependências do sistema
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    libpq-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copiando o arquivo de dependências para o container
+COPY backend/requirements.txt .
+
+# Instalando as dependências do Python
+RUN pip install --upgrade pip
+RUN pip install -r requirements.txt
+
+# Copiando todo o código do backend para o container
+COPY backend/ .
+
+# Definindo as variáveis de ambiente para o Django
+ENV PYTHONUNBUFFERED 1
+
+# Comando para rodar o servidor do Django
+CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
