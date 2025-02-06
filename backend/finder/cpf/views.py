@@ -28,7 +28,7 @@ class UploadExcelView(APIView):
         connection_params = {
             'host': 'teradata.mds.net',
             'user': 'diego.patrick',
-            'password': '@dM1n090711',
+            'password': '@dM1n090713',
             'database': 'sysdba',
             'logmech': 'LDAP'
         }
@@ -55,11 +55,11 @@ class UploadExcelView(APIView):
                 continue
             
             if cpf and data_matricula:
-                print("CPF: " + cpf)
+                print("CPF: " + str(cpf))
                 print("Data Matrícula: " + str(data_matricula))
 
                 # Remover pontos e traço do CPF
-                cpf = cpf.replace('.', '').replace('-', '')
+                cpf = str(cpf).replace('.', '').replace('-', '')
                 
                 if data_matricula and isinstance(data_matricula, str):
                     try:
@@ -130,15 +130,14 @@ class UploadExcelView(APIView):
             else:
                 try:
                     cpf = f'{cpf[:3]}.{cpf[3:6]}.{cpf[6:9]}-{cpf[9:]}'
-                except (TypeError, ValueError) as e:
+                except (TypeError, ValueError, UnboundLocalError) as e:
                     if not isinstance(cpf, str):
                         cpf = "Não Informado"
 
                 try:
                     dt_matricula = f'{dia_formatado}/{mes_formatado}/{ano}'
-                except (TypeError, ValueError) as e:
-                    if not dt_matricula:
-                        dt_matricula = "Não Informado"
+                except (TypeError, ValueError, UnboundLocalError) as e:
+                    dt_matricula = "Não Informado"
 
                 data.append({
                     'transferegov': transferegov,

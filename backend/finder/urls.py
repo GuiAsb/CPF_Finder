@@ -19,6 +19,6 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('cpf/', include('finder.cpf.urls')),
-    path('cnpj/', include('finder.cnpj.urls')),
+    path('cpf_finder/', include('finder.cpf.urls')),
+    path('cnpj_finder/', include('finder.cnpj.urls')),
 ]
