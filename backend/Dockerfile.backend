@@ -21,7 +21,7 @@ RUN pip install -r requirements.txt
 COPY backend/ .
 
 # Definindo as variáveis de ambiente para o Django
-ENV PYTHONUNBUFFERED 1
+ENV PYTHONUNBUFFERED=1
 
 # Comando para rodar o servidor do Django
 CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]

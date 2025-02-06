@@ -9,7 +9,6 @@ import {
     Alert,
     Snackbar,
     CircularProgress,
-    useTheme,
     IconButton
 } from '@mui/material';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
@@ -18,7 +17,7 @@ import InsertDriveFileIcon from '@mui/icons-material/InsertDriveFile';
 import DeleteIcon from '@mui/icons-material/Delete';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { motion } from 'framer-motion';
-import styles from './consultaCPF.module.css';
+// import styles from './consultaCPF.module.css';
 import { uploadArquivoCPF } from '@/app/lib/features/consultaCPF/consultaCPFAction';
 import Loading from "@/components/ui/Loading";
 import { formatBytes } from '@/app/common/utils';
@@ -26,10 +25,10 @@ import { keyframes } from '@mui/system';
 import { useRouter } from 'next/navigation';
 
 const ConsultaCPF = () => {
-    const theme = useTheme();
+    // const theme = useTheme();
     const router = useRouter();
     const [file, setFile] = useState<File | null>(null);
-    const [fileName, setFileName] = useState<string>('');
+    const [_, setFileName] = useState<string>('');
     const [loading, setLoading] = useState(false);
     const [openSnackbar, setOpenSnackbar] = useState(false);
     const [snackbarMessage, setSnackbarMessage] = useState('');
@@ -155,12 +154,6 @@ const ConsultaCPF = () => {
             </Box>
         );
     };
-
-    const gradientAnimation = keyframes`
-        0% { background-position: 0% 50%; }
-        50% { background-position: 100% 50%; }
-        100% { background-position: 0% 50%; }
-    `;
 
     return (
         <Box 

@@ -1,6 +1,6 @@
 'use client';
 
-import { Box, Typography, Button, Paper, Grid, Container, Divider } from '@mui/material';
+import { Box, Typography, Button, Paper, Grid, Container } from '@mui/material';
 import Link from 'next/link';
 import SearchIcon from '@mui/icons-material/Search';
 import SecurityIcon from '@mui/icons-material/Security';
@@ -30,23 +30,23 @@ export default function Home() {
     }
   ];
 
-  const steps = [
-    {
-      icon: <CloudUploadIcon sx={{ fontSize: 40 }} />,
-      title: 'Upload do Arquivo',
-      description: 'Faça upload do arquivo XLSX com os CPFs'
-    },
-    {
-      icon: <AnalyticsIcon sx={{ fontSize: 40 }} />,
-      title: 'Processamento',
-      description: 'Seus dados são processados automaticamente'
-    },
-    {
-      icon: <SupportIcon sx={{ fontSize: 40 }} />,
-      title: 'Resultado',
-      description: 'Baixe o arquivo com os resultados da consulta'
-    }
-  ];
+  // const steps = [
+  //   {
+  //     icon: <CloudUploadIcon sx={{ fontSize: 40 }} />,
+  //     title: 'Upload do Arquivo',
+  //     description: 'Faça upload do arquivo XLSX com os CPFs'
+  //   },
+  //   {
+  //     icon: <AnalyticsIcon sx={{ fontSize: 40 }} />,
+  //     title: 'Processamento',
+  //     description: 'Seus dados são processados automaticamente'
+  //   },
+  //   {
+  //     icon: <SupportIcon sx={{ fontSize: 40 }} />,
+  //     title: 'Resultado',
+  //     description: 'Baixe o arquivo com os resultados da consulta'
+  //   }
+  // ];
 
   const gradientAnimation = keyframes`
     0% {
