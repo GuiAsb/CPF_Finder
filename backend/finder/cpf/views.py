@@ -59,7 +59,7 @@ class UploadExcelView(APIView):
                 print("Data Matrícula: " + str(data_matricula))
 
                 # Remover pontos e traço do CPF
-                cpf = str(cpf).replace('.', '').replace('-', '')
+                cpf = str(cpf).replace('.', '').replace('-', '').replace(' ', '')
                 
                 if data_matricula and isinstance(data_matricula, str):
                     try:
@@ -138,6 +138,8 @@ class UploadExcelView(APIView):
                     dt_matricula = f'{dia_formatado}/{mes_formatado}/{ano}'
                 except (TypeError, ValueError, UnboundLocalError) as e:
                     dt_matricula = "Não Informado"
+
+                # continue
 
                 data.append({
                     'transferegov': transferegov,
