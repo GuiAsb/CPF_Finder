@@ -23,6 +23,7 @@ import Loading from "@/components/ui/Loading";
 import { formatBytes } from '@/app/common/utils';
 import { keyframes } from '@mui/system';
 import { useRouter } from 'next/navigation';
+import DownloadIcon from '@mui/icons-material/Download';
 
 const ConsultaCPF = () => {
     // const theme = useTheme();
@@ -89,6 +90,15 @@ const ConsultaCPF = () => {
 
     const handleVoltar = () => {
         router.push('/');
+    };
+
+    const handleDownloadModelo = () => {
+        const link = document.createElement('a');
+        link.href = '/Modelo_Planilha_CPF_Finder.xlsx';
+        link.download = 'Modelo_Planilha_CPF_Finder.xlsx';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
     };
 
     const renderFileDetails = () => {
@@ -239,10 +249,37 @@ const ConsultaCPF = () => {
                             }}
                         >
                             <InfoIcon sx={{ mr: 2, color: 'primary.main' }} />
-                            <Typography sx={{ color: 'rgba(255, 255, 255, 0.9)' }}>
-                                Faça upload de um arquivo XLSX contendo os CPFs para consulta no CadÚnico.
-                                O arquivo deve conter uma coluna com o título "CPF".
-                            </Typography>
+                            <Box>
+                                <Typography sx={{ color: 'rgba(255, 255, 255, 0.9)' }}>
+                                    Faça upload de um arquivo XLSX seguindo o modelo disponível para download. 
+                                    A planilha deve conter as seguintes colunas obrigatórias:
+                                </Typography>
+                                <ul style={{ 
+                                    marginTop: '8px', 
+                                    marginLeft: '20px',
+                                    color: 'rgba(255, 255, 255, 0.9)'
+                                }}>
+                                    <li>N Transferegov</li>
+                                    <li>CPF</li>
+                                    <li>Data Matricula</li>
+                                </ul>
+                                <Button
+                                    variant="outlined"
+                                    startIcon={<DownloadIcon />}
+                                    onClick={handleDownloadModelo}
+                                    sx={{
+                                        mt: 2,
+                                        color: 'primary.main',
+                                        borderColor: 'primary.main',
+                                        '&:hover': {
+                                            borderColor: 'primary.light',
+                                            backgroundColor: 'rgba(33, 150, 243, 0.1)'
+                                        }
+                                    }}
+                                >
+                                    Baixar Modelo de Planilha
+                                </Button>
+                            </Box>
                         </Box>
                         
                         

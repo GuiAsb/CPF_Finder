@@ -27,8 +27,8 @@ class UploadExcelView(APIView):
         # Configurar a conexão com o Teradata
         connection_params = {
             'host': 'teradata.mds.net',
-            'user': 'diego.patrick',
-            'password': '@dM1n090713',
+            'user': 'mauricio.junior',
+            'password': 'Mau@3351teobaldo5',
             'database': 'sysdba',
             'logmech': 'LDAP'
         }
@@ -55,11 +55,19 @@ class UploadExcelView(APIView):
                 continue
             
             if cpf and data_matricula:
-                print("CPF: " + str(cpf))
+                print("CPF original: " + str(cpf))
                 print("Data Matrícula: " + str(data_matricula))
 
-                # Remover pontos e traço do CPF
-                cpf = str(cpf).replace('.', '').replace('-', '').replace(' ', '')
+                # Limpeza mais robusta do CPF
+                cpf = str(cpf).strip()  # Remove espaços no início e fim
+                cpf = ''.join(filter(str.isdigit, cpf))  # Mantém apenas dígitos
+                
+                # Validação do CPF
+                if not cpf or len(cpf) != 11:
+                    print(f"CPF inválido: {cpf}")
+                    continue
+                
+                print(f"CPF após limpeza: {cpf}")
                 
                 if data_matricula and isinstance(data_matricula, str):
                     try:
