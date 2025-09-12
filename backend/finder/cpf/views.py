@@ -28,7 +28,7 @@ class UploadExcelView(APIView):
         connection_params = {
             'host': 'teradata.mds.net',
             'user': 'mauricio.junior',
-            'password': 'Mau@3351teobaldo5',
+            'password': 'Mau@3351teobaldo6',
             'database': 'sysdba',
             'logmech': 'LDAP'
         }

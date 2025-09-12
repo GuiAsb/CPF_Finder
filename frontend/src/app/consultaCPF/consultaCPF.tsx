@@ -73,10 +73,18 @@ const ConsultaCPF = () => {
                 setDownloadUrl(result.downloadUrl);
                 setDownloadFileName(result.fileName);
             } else {
-                showSnackbar(result.message, 'error');
+                if (result.message.includes('formato')) {
+                    showSnackbar('Erro na planilha: Planilha não está formatada de forma correta', 'error');
+                } else {
+                    showSnackbar(result.message, 'error');
+                }
             }
-        } catch (error) {
-            showSnackbar('Erro ao processar o arquivo', 'error');
+        } catch (error: any) {
+            if (error.message && error.message.includes('formato')) {
+                showSnackbar('Erro na planilha: Planilha não está formatada de forma correta', 'error');
+            } else {
+                showSnackbar('Erro ao processar o arquivo', 'error');
+            }
             console.error('Erro:', error);
         } finally {
             setLoading(false);
@@ -263,6 +271,14 @@ const ConsultaCPF = () => {
                                     <li>CPF</li>
                                     <li>Data Matricula</li>
                                 </ul>
+                                <Typography sx={{ 
+                                    color: 'rgba(255, 255, 255, 0.9)',
+                                    mt: 2,
+                                    fontSize: '0.9rem',
+                                    fontStyle: 'italic'
+                                }}>
+                                    Observação: Os dados devem começar na linha 3 da planilha.
+                                </Typography>
                                 <Button
                                     variant="outlined"
                                     startIcon={<DownloadIcon />}
