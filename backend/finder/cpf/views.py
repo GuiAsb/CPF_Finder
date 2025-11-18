@@ -11,6 +11,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework import status
 from django.http import HttpResponse
+import time
 
 # Create your views here.
 @method_decorator(csrf_exempt, name='dispatch')
@@ -28,7 +29,7 @@ class UploadExcelView(APIView):
         connection_params = {
             'host': 'teradata.mds.net',
             'user': 'mauricio.junior',
-            'password': 'Mau@3351teobaldo6',
+            'password': 'Mau@3351teobaldo7',
             'database': 'sysdba',
             'logmech': 'LDAP'
         }
@@ -57,6 +58,7 @@ class UploadExcelView(APIView):
             if cpf and data_matricula:
                 print("CPF original: " + str(cpf))
                 print("Data Matrícula: " + str(data_matricula))
+                time.sleep(2)  # Espera 2 segundos antes de processar o próximo CPF
 
                 # Limpeza mais robusta do CPF
                 cpf = str(cpf).strip()  # Remove espaços no início e fim
@@ -65,15 +67,31 @@ class UploadExcelView(APIView):
                 # Validação do CPF
                 if not cpf or len(cpf) != 11:
                     print(f"CPF inválido: {cpf}")
+                    cadastro_unico = 'CPF inválido'
+                    # Adicione mesmo assim ao resultado
+                    data.append({
+                        'transferegov': transferegov,
+                        'nome': nome,
+                        'cpf': cpf if cpf else "Não Informado",
+                        'nome_mae': nome_mae,
+                        'dt_nasc': dt_nasc,
+                        'municipio': municipio,
+                        'uf': uf,
+                        'nome_curso': nome_curso,
+                        'carga_horario': carga_horaria,
+                        'turma': turma,
+                        'data_matricula': data_matricula if data_matricula else "Não Informado",
+                        'cadastro_unico': cadastro_unico
+                    })
                     continue
                 
                 print(f"CPF após limpeza: {cpf}")
                 
                 if data_matricula and isinstance(data_matricula, str):
                     try:
-                        data_matricula = datetime.strptime(data_matricula, '%d/%m/%y')
+                        data_matricula = datetime.strptime(data_matricula, '%d/%m/%Y')  # <-- Corrigido aqui
                     except ValueError:
-                        # Tratar ou ignorar valores inválidos de data
+                        print(f"Data de matrícula inválida: {data_matricula}")
                         continue
                 
                 ano = data_matricula.year
@@ -205,4 +223,4 @@ class UploadExcelView(APIView):
         response["Access-Control-Allow-Headers"] = "Content-Disposition"
         response['Content-Disposition'] = 'attachment; filename=resultado.xlsx'
         output_workbook.save(response)
-        return response 
+        return response

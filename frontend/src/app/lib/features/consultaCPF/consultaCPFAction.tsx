@@ -14,7 +14,7 @@ type ApiResponse = SuccessResponse | ErrorResponse;
 
 export const uploadArquivoCPF = async (file: File): Promise<ApiResponse> => {
     // const BASE_URL = 'http://10.68.17.26:8000';
-    const BASE_URL = 'http://10.68.17.36:8000';
+    const BASE_URL = 'http://10.68.11.107:8000';
     
     try {
         console.log('Testando conectividade com:', BASE_URL);
