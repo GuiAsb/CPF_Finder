@@ -107,14 +107,14 @@ class UploadExcelView(APIView):
                     query = '''
                         WITH PessoasExcluidas AS (
                             SELECT CO_CHV_NATURAL_PESSOA
-                            FROM P_CADASTRO_ODS_{0}{1}.TB_PESSOA_EXCLUIDA_19
+                            FROM P_CADASTRO_ODS_202601.TB_PESSOA_EXCLUIDA_19
                         ), FamiliasValidas AS (
                             SELECT CO_FAMILIAR_FAM
-                            FROM P_CADASTRO_ODS_{0}{1}.TB_FAMILIA_01
+                            FROM P_CADASTRO_ODS_202601.TB_FAMILIA_01
                             WHERE IN_CADASTRO_VALIDO_FAM = 1
                         ), PessoasCadastradas AS (
                             SELECT P.CO_FAMILIAR_FAM, P.CO_CHV_NATURAL_PESSOA
-                            FROM P_CADASTRO_ODS_{0}{1}.TB_PESSOA_04 P
+                            FROM P_CADASTRO_ODS_202601.TB_PESSOA_04 P
                             INNER JOIN FamiliasValidas FV ON P.CO_FAMILIAR_FAM = FV.CO_FAMILIAR_FAM
                             WHERE P.CO_EST_CADASTRAL_MEMB = 3
                             AND NOT EXISTS (
@@ -129,7 +129,7 @@ class UploadExcelView(APIView):
                                 ELSE 'Não'
                             END AS CADASTRO_UNICO
                         FROM PessoasCadastradas PC
-                        INNER JOIN P_CADASTRO_ODS_{0}{1}.TB_DOCUMENTO_05 AS DOC
+                        INNER JOIN P_CADASTRO_ODS_202601.TB_DOCUMENTO_05 AS DOC
                             ON PC.CO_FAMILIAR_FAM = DOC.CO_FAMILIAR_FAM
                         WHERE DOC.NU_CPF_PESSOA = '{2}'
                     '''
