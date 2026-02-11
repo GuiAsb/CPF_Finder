@@ -14,7 +14,7 @@ RUN npm install
 COPY frontend/ .
 
 # Instalando Next.js globalmente (caso precise)
-RUN npm install -g next
+# RUN npm install -g next
 
 # Construindo o projeto Next.js (se for produção)
 RUN npm run build

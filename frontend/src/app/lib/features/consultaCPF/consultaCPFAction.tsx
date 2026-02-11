@@ -13,12 +13,13 @@ interface ErrorResponse {
 type ApiResponse = SuccessResponse | ErrorResponse;
 
 export const uploadArquivoCPF = async (file: File): Promise<ApiResponse> => {
-    // const BASE_URL = 'http://10.68.17.26:8000';
-    const BASE_URL = 'http://10.68.11.107:8000';
-    
+    // Utilizando variável de ambiente para a URL da API
+    // Em produção, isso será substituído pelo valor configurado no servidor
+    const BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+
     try {
         console.log('Testando conectividade com:', BASE_URL);
-        
+
         const formData = new FormData();
         formData.append('excel_file', file, file.name);
 
@@ -58,7 +59,7 @@ export const uploadArquivoCPF = async (file: File): Promise<ApiResponse> => {
 
         const blob = await response.blob();
         const downloadUrl = window.URL.createObjectURL(blob);
-        
+
         return {
             success: true,
             message: 'Arquivo processado com sucesso!',
@@ -72,10 +73,52 @@ export const uploadArquivoCPF = async (file: File): Promise<ApiResponse> => {
             stack: error instanceof Error ? error.stack : undefined,
             type: error instanceof Error ? error.name : 'UnknownError'
         });
-        
+
         return {
             success: false,
             message: `Erro de conexão: ${error instanceof Error ? error.message : 'Erro desconhecido'}. Verifique se o servidor está rodando na porta 8000.`
+        };
+    }
+};
+
+interface SearchSuccessResponse {
+    success: true;
+    cpf: string;
+    cadastro_unico: string;
+}
+
+type SearchApiResponse = SearchSuccessResponse | ErrorResponse;
+
+export const searchSingleCPF = async (cpf: string): Promise<SearchApiResponse> => {
+    // Utilizando variável de ambiente para a URL da API
+    const BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+
+    try {
+        const response = await fetch(`${BASE_URL}/cpf_finder/search/`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ cpf }),
+        });
+
+        if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.error || `HTTP error! status: ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        return {
+            success: true,
+            cpf: data.cpf,
+            cadastro_unico: data.cadastro_unico
+        };
+
+    } catch (error: unknown) {
+        return {
+            success: false,
+            message: error instanceof Error ? error.message : 'Erro desconhecido ao consultar CPF.'
         };
     }
 };
